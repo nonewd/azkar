@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Azkar القران — Azkar & Quran</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d5e4d">
+  <meta name="description" content="موقع إسلامي شامل للأذكار اليومية والقرآن الكريم كاملاً">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>
+      <span class="arabic-title">أذكار و القرآن</span>
+      <span class="eng-title">Azkar & Quran</span>
+    </h1>
+    <nav>
+      <button id="tab-azkar" class="active">أذكار</button>
+      <button id="tab-quran">قرآن</button>
+    </nav>
+  </header>
+
+  <div class="sadaqah-banner">
+    <p>صدقة جارية عن المهندس حسام 🤲</p>
+  </div>
+
+  <main>
+    <div class="controls">
+      <button id="verse-of-day" class="verse-btn">✨ آية اليوم</button>
+      <input id="search" placeholder="ابحث..." />
+      <label class="toggle"><input id="darkToggle" type="checkbox">وضع مظلم</label>
+    </div>
+
+    <div id="verse-card" class="verse-card" style="display:none"></div>
+
+    <div id="azkar-tabs" class="azkar-tabs" style="display:none">
+      <button id="tab-morning" class="azkar-tab active">أذكار الصباح</button>
+      <button id="tab-evening" class="azkar-tab">أذكار المساء</button>
+    </div>
+
+    <section id="list" class="list"></section>
+  </main>
+
+  <template id="item-tpl">
+    <article class="item" data-surah-number="">
+      <h2 class="title"></h2>
+      <p class="arabic"></p>
+      <p class="translation"></p>
+      <p class="benefit"></p>
+      <div class="meta"> <button class="copy">نسخ</button> </div>
+    </article>
+  </template>
+
+  <template id="surah-detail-tpl">
+    <div class="surah-detail">
+      <div class="surah-header">
+        <h2 class="surah-title"></h2>
+        <p class="surah-info"></p>
+
+      </div>
+      <div class="surah-content loading">
+        <p>جاري التحميل...</p>
+      </div>
+      <div class="surah-controls">
+        <button class="nav-btn prev-btn">← السورة السابقة</button>
+        <button class="copy-surah-btn">📋 نسخ السورة</button>
+        <button class="fav-btn">❤️ المفضلة</button>
+        <button class="share-btn">📤 مشاركة</button>
+        <button class="back-btn">العودة للقائمة</button>
+        <button class="nav-btn next-btn">السورة التالية →</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
